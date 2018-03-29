@@ -4,7 +4,7 @@ The recommended curve for SM2 is sm2p256v1, which is defined on a 256 bits prime
 
 ## Key pair
 
-The SM2 key pair is just the same structure as [ECDSA](../ECDSA), as well as the serialization formats, except for the algorithm id be 0x13.
+The SM2 key pair is just the same structure as [ECDSA](./ECDSA), as well as the serialization formats, except for the algorithm id be 0x13.
 
 ## Signature
 

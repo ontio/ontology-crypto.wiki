@@ -10,7 +10,7 @@ Supported algorithms:
 0x13 | [SM2](./SM2)
 0x14 | EdDSA
 
-The algorithm ID is used in key serialization.
+The algorithm ID is used in key serialization. Check [here](./Asymmetric-Keys) for more informations.
 
 Supported signature schemes are listed as follows, with the name formated as <hash>with<dsa>, where <hash> indicates the hash function and <dsa> indicates the signature algorithm.
 

@@ -30,10 +30,11 @@ Assign X and Y to the L bits (⌈L/8⌉ bytes) sequence converted from x and y i
 
 ### Serialization
 
-The serialized byte sequence of ECDSA public key has 2 leading bytes indicate  ECDSA algorithm and the curve and follows by the encoded key data:
+The serialized byte sequence of ECDSA public key has 2 leading bytes indicate ECDSA algorithm and the curve and follows by the encoded key data:
 
     ECDSA_ID || CURVE_ID || ENCODED_PUBLIC_KEY
 
+While curve P-256 is a special case, which uses the encoded key as the serialized data, without the IDs ahead.
 
 ## Private Key
 

@@ -54,3 +54,4 @@ When serializing, first convert r and s to L bits byte sequences R, S. The resul
 
     SIGNATURE_SCHEME || R || S
 
+Similar to public key, SHA256withECDSA is treated as a special case. `R || S` is used as the serialized data, without the leading flag. The data length is fixed to 64 bytes, which is used to distinguish this scheme from others.

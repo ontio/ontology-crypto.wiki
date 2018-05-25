@@ -34,7 +34,7 @@ The serialized byte sequence of ECDSA public key has 2 leading bytes indicate EC
 
     ECDSA_ID || CURVE_ID || ENCODED_PUBLIC_KEY
 
-While curve P-256 is a special case, which uses the encoded key as the serialized data, without the IDs ahead.
+While curve P-256 is a special case, which uses the encoded key as the serialized data, starts with 0x02 or 0x03 (compression mode), without the IDs ahead.
 
 ## Private Key
 

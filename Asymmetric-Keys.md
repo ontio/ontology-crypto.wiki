@@ -38,4 +38,14 @@ The encryption steps are as follows:
 
 3. Use AES-CTR to encrypt the private key with the encryption key and initial vector. Padding is not needed since the CTR mode can process encryption as stream cipher.
 
+# Sort
 
+It is needed to sort public keys in Ontology. The rules is as follows:
+
+* if keys have different algorithm types, then sorted by the algorithm ID.                                                
+* else,                                                                                                          
+  + ECDSA or SM2:                                                                                             
+    - if on different curves, then sorted by the curve ID.                                             
+    - else if x values are different, then sorted by x.                                                   
+    - else sorted by y.                                                                                   
+  + EdDSA: sorted by the byte sequence directly. 

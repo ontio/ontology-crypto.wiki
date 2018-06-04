@@ -29,14 +29,14 @@ The encryption steps are as follows:
 
 1. Derive a key from the password.
 
-   In this step, the [scrypt function](https://tools.ietf.org/html/rfc7914) is used for derivation. Besides the password, the function also needs a salt, which is generated from the address. The 'address' here could be any string, while used in ontology, it is actually the account address. Run SHA-256 twice on the address and take the first 4 bytes as the salt.
+   In this step, the [scrypt function](https://tools.ietf.org/html/rfc7914) is used for derivation. Besides the password, the function also needs a salt, which is a 16 bytes array generated randomly. The salt should be stored together with the encrypted data and will be used to derive the same key in decryption process.
    Default parameters for the function are p = 16384, n = 8, r = 8, and the derived key length is fixed to 64.
 
 2. Split the derived key to an encryption key and an initial vector.
 
-   Take the first 32 bytes of the derived key as the encryption key, and the last 16 bytes as the IV. These will be used in AES encryption.
+   Take the last 32 bytes of the derived key as the encryption key, and the first 16 bytes as the nonce. These will be used in AES encryption.
 
-3. Use AES-CTR to encrypt the private key with the encryption key and initial vector. Padding is not needed since the CTR mode can process encryption as stream cipher.
+3. Use AES-GCM to encrypt the private key with the encryption key and nonce, with the address using as the additional authentication data(AAD). The 'address' here could be any string, while used in ontology, it is actually the account address. Padding is not needed since the GCM mode can process encryption as stream cipher.
 
 # Sort
 

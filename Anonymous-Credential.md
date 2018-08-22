@@ -30,7 +30,7 @@ The user who is in possession of that credential can selectively disclose some p
    The signature is (A, B, E, s).
 
 - *Verify(pk, m1, ..., mL, sig)*: 
-  decode `sig` as (A, B, E, s), and check if `e(A, g2^E * pk) == e(B, h0)` and if `B == g1 * HRand^s * (h1^m1 * ... * hL^mL)`. 
+  decode `sig` as (A, B, E, s), and check if `e(A, g2^E * pk) == e(B, g2)` and if `B == g1 * HRand^s * (h1^m1 * ... * hL^mL)`. 
   
 ### 1.2 Non-Interactive Proof of Knowledge (PoK) protocol
 In this subsection, we give an example of non-interactive proof of knowledge protocol which proves that the public key is  generated as specified in the BBS+ signature scheme. That is, `π = PoK{x: w = g2^x && _g2 = _g1^x}` which can be translated as the prover proves knowledge of `x` such that `g2^x = w` and `_g2 = _g1^x`. And `w, g2, _g1, _g2` are assumed to be public.

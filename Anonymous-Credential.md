@@ -292,7 +292,7 @@ The selectively disclosure proof can be generated as follows:
      - `c'`     : c' = H(A', _A, B', nym, t1, t2, g1, HRand, h1, ... , hL, w)
      - `nonce`  : nonce, with τ bit length, randomly generated again
      - `c`      : c = H(nonce, c', (D, I))
-     - `s_sk`  : s_sk = r_sk - c · sk
+     - `s_sk`  : s_sk = r_sk + c · sk
      - `s_ai`   : s_ai = r_ai - c · ai, for i belongs to _D(attributes not disclosed)
      - `s_e`    : s_e = r_e - c · e
      - `s_r2`   : s_r2 = r_r2 + c · r2

@@ -277,7 +277,7 @@ The selectively disclosure proof can be generated as follows:
 4. Compute `B' = B^r1 · HRand^(-r2)`, `s' = s - r2·r3`.
 5. Generate zero knowledge proof `π = PoK{ (sk, {ai}_hidden, e, r2, r3, s') }` such that  
     - `_A/B' = A'^(-e) · HRand^r2 ` and 
-    - `g1 · MulAll(hi^ai_reveal) = (B')^r3 · HRand^(-s') · HSk^(-sk) · MulAll(hi^(-ai_hidden))`. 
+    - `g1 · MulAll(hi^ai_reveal) = (B')^r3 · HRand^(-s') · HSk^(-sk) · MulAll(hi^(-ai_hidden))`, and hi is a shorthand for HAttrs[i]. 
     
     This proof can be generated as follows.
      - `r_ai`   : for i belongs to _D(attributes not disclosed), means __D[i]==0__
@@ -288,7 +288,7 @@ The selectively disclosure proof can be generated as follows:
      - `r_sk`  : random from Zp
      - `E`      : E = HSk^r_sk
      - `t1`     : t1 = A'^r_e · HRand^r_r2 
-     - `t2`     : t2 = d^r_r3 · HRand^r_s' · E^(-1) · MulAll(hi^r_ai)
+     - `t2`     : t2 = (B')^r_r3 · HRand^r_s' · E^(-1) · MulAll(hi^r_ai)
      - `c'`     : c' = H(A', _A, B', nym, t1, t2, g1, HRand, h1, ... , hL, w)
      - `nonce`  : nonce, with τ bit length, randomly generated again
      - `c`      : c = H(nonce, c', (D, I))

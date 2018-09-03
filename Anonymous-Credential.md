@@ -333,7 +333,7 @@ Verifier has the following information as input:
  - `{c, s_sk, {s_ai}, s_e, s_r2, s_r3, s_s', nonce}` : parse π
 
 The verification algorithm proceeds as follows: 
- 1. Check if `A' == 1` in G1; if false, return `false`.
+ 1. Check if `A' != 1` in G1; if false, return `false`.
  2. check if `e(A', w) == e(_A, g2)`; if false, return `false`. _This is zk-PoK for __A__._
  3. Parse __π__ : `{c, s_sk, {s_ai}, s_e, s_r2, s_r3, s_s', nonce} <- π`; if failed, return `false`.
  4. `~t1` : ~t1 = A'^s_e · HRand^s_r2 · (_A/B')^(-c) . _This is zk-PoK for __e__, __r2__._
